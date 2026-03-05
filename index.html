@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KanFlow — Task Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo-mark">⬡</span>
+      <h1 class="logo-text">KanFlow</h1>
+    </div>
+    <div class="header-center">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search tasks…" />
+        <kbd class="search-kbd">⌘K</kbd>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="high">🔴 High</button>
+        <button class="filter-btn" data-filter="medium">🟡 Med</button>
+        <button class="filter-btn" data-filter="low">🟢 Low</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BOARD -->
+  <main class="board-wrap">
+    <div class="board" id="board">
+      <!-- Columns rendered by JS -->
+    </div>
+  </main>
+
+  <!-- ADD COLUMN BUTTON -->
+  <button class="add-column-btn" id="addColumnBtn">+ Add Column</button>
+
+  <!-- TASK MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="taskModal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">New Task</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Title <span class="req">*</span></label>
+        <input class="field-input" id="taskTitle" type="text" placeholder="What needs to be done?" maxlength="80" />
+
+        <label class="field-label">Description</label>
+        <textarea class="field-textarea" id="taskDesc" placeholder="Add details, context, or notes…" rows="3"></textarea>
+
+        <label class="field-label">Priority</label>
+        <div class="priority-picker" id="priorityPicker">
+          <button class="prio-btn" data-prio="low">🟢 Low</button>
+          <button class="prio-btn active" data-prio="medium">🟡 Medium</button>
+          <button class="prio-btn" data-prio="high">🔴 High</button>
+        </div>
+
+        <label class="field-label">Color Tag</label>
+        <div class="color-picker" id="colorPicker">
+          <button class="color-dot" data-color="#6EE7B7" style="background:#6EE7B7"></button>
+          <button class="color-dot" data-color="#93C5FD" style="background:#93C5FD"></button>
+          <button class="color-dot" data-color="#FCA5A5" style="background:#FCA5A5"></button>
+          <button class="color-dot" data-color="#FCD34D" style="background:#FCD34D"></button>
+          <button class="color-dot" data-color="#C4B5FD" style="background:#C4B5FD"></button>
+          <button class="color-dot active" data-color="none" style="background:transparent;border:2px dashed #555;">∅</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelBtn">Cancel</button>
+        <button class="btn-primary" id="saveBtn">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal modal-sm" id="confirmModal">
+      <div class="modal-header">
+        <h2 class="modal-title">Delete Task?</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="confirmCancel">Cancel</button>
+        <button class="btn-danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD COLUMN MODAL -->
+  <div class="modal-overlay" id="colModalOverlay">
+    <div class="modal modal-sm" id="colModal">
+      <div class="modal-header">
+        <h2 class="modal-title">New Column</h2>
+        <button class="modal-close" id="colModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Column Name</label>
+        <input class="field-input" id="colNameInput" type="text" placeholder="e.g. Review, Blocked…" maxlength="30" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="colCancelBtn">Cancel</button>
+        <button class="btn-primary" id="colSaveBtn">Add Column</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
